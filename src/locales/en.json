@@ -1,0 +1,146 @@
+{
+  "skip": "Skip to content",
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "activities": "Activities",
+    "plans": "Plans",
+    "contact": "Contact",
+    "menu": "Menu",
+    "main": "Main navigation",
+    "language": "Language"
+  },
+  "meta": {
+    "home": { "title": "Ramazan Perdebay — Software Engineer", "description": "Personal website of Ramazan Perdebay, Information Systems student at KBTU, software engineer and competitive programmer." },
+    "education": { "title": "Education — Ramazan Perdebay", "description": "Education of Ramazan Perdebay: KBTU, Information Systems, and completed subjects." },
+    "projects": { "title": "Projects — Ramazan Perdebay", "description": "Projects and work experience of Ramazan Perdebay." },
+    "activities": { "title": "Activities — Ramazan Perdebay", "description": "Achievements, extracurricular activities and hobbies of Ramazan Perdebay." },
+    "plans": { "title": "Plans — Ramazan Perdebay", "description": "Future plans of Ramazan Perdebay." },
+    "contact": { "title": "Contact — Ramazan Perdebay", "description": "How to contact Ramazan Perdebay." },
+    "notFound": { "title": "Page not found — Ramazan Perdebay", "description": "This page does not exist." }
+  },
+  "home": {
+    "name": "Ramazan Perdebay",
+    "role": "Software engineer and competitive programmer",
+    "intro": "I am a third-year Information Systems student at KBTU. I build reliable backend systems in C++, Java and Python, and I spend my evenings solving hard algorithmic problems.",
+    "location": "Almaty, Kazakhstan",
+    "highlightsTitle": "Highlights",
+    "highlights": [
+      { "value": "3×", "label": "ICPC Northern Eurasia Regionals champion (2024–2026)" },
+      { "value": "Revolut", "label": "Java software engineer intern, 2026" },
+      { "value": "Yandex", "label": "Backend developer intern, 2025" }
+    ],
+    "exploreTitle": "Explore",
+    "explore": {
+      "education": "KBTU, major and completed subjects",
+      "projects": "What I have built and where I have worked",
+      "activities": "Olympiads, ICPC, coaching and hobbies",
+      "plans": "Where I am heading next",
+      "contact": "E-mail and professional profiles"
+    }
+  },
+  "education": {
+    "title": "Education",
+    "universityTitle": "University",
+    "university": "Kazakh-British Technical University (KBTU)",
+    "school": "School of Information Technology and Engineering",
+    "major": "Major: Information Systems",
+    "year": "3rd year",
+    "highSchoolTitle": "Previous school",
+    "highSchool": "Specialized Lyceum-Boarding School named after N. Nurmakov",
+    "subjectsTitle": "Completed subjects",
+    "subjects": [
+      { "name": "Algorithms and Data Structures", "desc": "Core algorithms and data structures, strengthened by years of competitive programming." },
+      { "name": "Object-Oriented Programming", "desc": "Labs and a team project built around classes, interfaces and object-oriented design." },
+      { "name": "Web Development", "desc": "Team project DateApp: Angular frontend and Django REST backend with JWT; I implemented likes and matches." },
+      { "name": "Deep Learning", "desc": "Labs on perceptrons and recurrent neural networks." },
+      { "name": "Information Security", "desc": "A series of practical assignments on security topics." },
+      { "name": "Business Information Systems", "desc": "Qoyma ERP: a Django inventory and point-of-sale system for a small grocery store with role-based access." },
+      { "name": "Natural Language Processing", "desc": "Symptom-to-drug search: from BM25 and word2vec baselines to a neural retrieval pipeline." },
+      { "name": "Software Engineering", "desc": "This website: requirements, design, testing and deployment as one engineering process." }
+    ]
+  },
+  "projects": {
+    "title": "Projects",
+    "projectsTitle": "Selected projects",
+    "visit": "Open website",
+    "items": [
+      {
+        "name": "aichatrix",
+        "desc": "A no-code platform for creating AI managers and connecting them to messaging channels such as WhatsApp, Instagram and a website chat widget. Includes a knowledge base with semantic search, custom functions with integrations and several language model providers.",
+        "stack": ["React", "TypeScript", "Java 21", "Spring Boot", "PostgreSQL", "pgvector", "Docker"],
+        "link": "https://aichatrix.com"
+      },
+      {
+        "name": "Symptom-to-drug retrieval",
+        "desc": "Finds medicines by symptoms described in everyday language. A local language model rewrites the complaint into clinical terms, hybrid retrieval with BGE-M3 finds candidates, a cross-encoder reranks them and checks contraindications. Runs fully offline on a laptop.",
+        "stack": ["Python", "PyTorch", "MLX", "Qwen3", "BGE-M3"],
+        "link": ""
+      },
+      {
+        "name": "Dari-Al",
+        "desc": "A full-stack online pharmacy with SMS one-time-password login, a catalog that picks the cheapest supplier for each product, order management and an admin panel. Backend written without an ORM, with versioned database migrations and unit tests.",
+        "stack": ["Next.js", "React", "Java", "Javalin", "PostgreSQL", "Flyway", "JUnit"],
+        "link": ""
+      }
+    ],
+    "experienceTitle": "Experience",
+    "experience": [
+      { "company": "Revolut", "role": "Java Software Engineer Intern", "period": "Jun – Sep 2026", "place": "Dubai, UAE", "desc": "Summer software engineering internship." },
+      { "company": "Medprice.kz", "role": "PHP Backend Developer", "period": "Aug – Dec 2025", "place": "Remote", "desc": "Built medication name matching and automated import of supplier price lists." },
+      { "company": "Yandex Pro", "role": "Backend Developer Intern", "period": "Jan – May 2025", "place": "Driver and courier app", "desc": "Developed HTTP APIs in C++ (userver) and Python: registration, login and chat features." },
+      { "company": "Master Assistant", "role": "Founding Engineer", "period": "Aug – Dec 2024", "place": "Startup", "desc": "Built an AI agent runtime in Python and a WhatsApp integration, packaged with Docker." }
+    ]
+  },
+  "activities": {
+    "title": "Activities",
+    "achievementsTitle": "Achievements",
+    "achievements": [
+      { "year": "2024–2026", "title": "ICPC Northern Eurasia Regionals", "result": "Three-time champion" },
+      { "year": "2025", "title": "ICPC Northern Eurasia Finals", "result": "36th of 317, second degree diploma" },
+      { "year": "2024", "title": "ICPC Northern Eurasia Finals", "result": "61st of 306, third degree diploma" },
+      { "year": "2022", "title": "Eurasian Olympiad in Informatics", "result": "Gold medal" },
+      { "year": "2021–2023", "title": "International Zhautykov Olympiad", "result": "Silver medal and two bronze medals" },
+      { "year": "2020–2023", "title": "Republican Olympiad in Informatics", "result": "Two gold and two silver medals" },
+      { "year": "2020", "title": "European Junior Olympiad in Informatics", "result": "Bronze medal" }
+    ],
+    "extraTitle": "Extracurricular",
+    "extra": [
+      { "title": "KBTU ICPC club", "desc": "Regular team training and participation in ICPC contests." },
+      { "title": "Olympiad coach", "desc": "I prepare school students for informatics olympiads: lectures on algorithms, training camps and contest materials." },
+      { "title": "Problem setter", "desc": "I write problems for olympiads and contests, including KBTU OPEN." }
+    ],
+    "hobbiesTitle": "Hobbies",
+    "hobbies": [
+      { "title": "Chess", "desc": "A good way to train calculation and patience." },
+      { "title": "Snowboarding", "desc": "My favourite winter sport." },
+      { "title": "Counter-Strike 2", "desc": "Team play, quick decisions and communication." }
+    ]
+  },
+  "plans": {
+    "title": "Plans",
+    "intro": "Over the next few years I want to grow in three directions.",
+    "items": [
+      { "title": "Engineering", "desc": "Grow as a backend engineer at a product technology company and work on systems used by millions of people." },
+      { "title": "aichatrix", "desc": "Keep developing my own platform so that small businesses can automate customer communication with AI." },
+      { "title": "Teaching", "desc": "Continue preparing school students for informatics olympiads and writing new problems." }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "The best way to reach me is by e-mail. You can also find me on these professional profiles.",
+    "email": "E-mail",
+    "privacyTitle": "Privacy",
+    "privacy": "This website does not use cookies, analytics or contact forms and does not collect any data about visitors. Your language choice is saved only in your own browser. Information about me on this site is published by me and limited to what I am comfortable sharing publicly."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved.",
+    "back": "Back to home"
+  },
+  "footer": {
+    "text": "Ramazan Perdebay · Built as part of the Software Engineering course at KBTU"
+  },
+  "newTab": "opens in a new tab"
+}
