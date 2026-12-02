@@ -25,6 +25,7 @@
     "role": "Software engineer and competitive programmer",
     "intro": "I am a third-year Information Systems student at KBTU. I build reliable backend systems in C++, Java and Python, and I spend my evenings solving hard algorithmic problems.",
     "location": "Almaty, Kazakhstan",
+    "major": "Information Systems, KBTU",
     "highlightsTitle": "Highlights",
     "highlights": [
       { "value": "3×", "label": "ICPC Northern Eurasia Regionals champion (2024–2026)" },
@@ -89,7 +90,7 @@
     "experience": [
       { "company": "Revolut", "role": "Java Software Engineer Intern", "period": "Jun – Sep 2026", "place": "Dubai, UAE", "desc": "Summer software engineering internship." },
       { "company": "Medprice.kz", "role": "PHP Backend Developer", "period": "Aug – Dec 2025", "place": "Remote", "desc": "Built medication name matching and automated import of supplier price lists." },
-      { "company": "Yandex Pro", "role": "Backend Developer Intern", "period": "Jan – May 2025", "place": "Driver and courier app", "desc": "Developed HTTP APIs in C++ (userver) and Python: registration, login and chat features." },
+      { "company": "Yandex Pro", "role": "Backend Developer Intern", "period": "Jan – May 2025", "place": "Driver and courier app", "desc": "Backend development in C++ (userver) and Python." },
       { "company": "Master Assistant", "role": "Founding Engineer", "period": "Aug – Dec 2024", "place": "Startup", "desc": "Built an AI agent runtime in Python and a WhatsApp integration, packaged with Docker." }
     ]
   },

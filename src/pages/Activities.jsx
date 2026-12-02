@@ -9,7 +9,7 @@ export default function Activities() {
 
       <section>
         <h2>{t('activities.achievementsTitle')}</h2>
-        <ol className="timeline">
+        <ol className="timeline" role="list">
           {t('activities.achievements').map((a) => (
             <li key={a.year + a.title}>
               <p className="when mono">{a.year}</p>
@@ -24,7 +24,7 @@ export default function Activities() {
 
       <section>
         <h2>{t('activities.extraTitle')}</h2>
-        <ul className="grid">
+        <ul className="grid" role="list">
           {t('activities.extra').map((x) => (
             <li key={x.title} className="card">
               <h3>{x.title}</h3>
@@ -36,7 +36,7 @@ export default function Activities() {
 
       <section>
         <h2>{t('activities.hobbiesTitle')}</h2>
-        <ul className="grid">
+        <ul className="grid" role="list">
           {t('activities.hobbies').map((h) => (
             <li key={h.title} className="card">
               <h3>{h.title}</h3>

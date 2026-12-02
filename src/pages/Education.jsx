@@ -23,10 +23,10 @@ export default function Education() {
 
       <section>
         <h2>{t('education.subjectsTitle')}</h2>
-        <ul className="grid">
+        <ul className="grid" role="list">
           {t('education.subjects').map((s, i) => (
             <li key={s.name} className="card">
-              <p className="mono">{String(i + 1).padStart(2, '0')}</p>
+              <p className="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
               <h3>{s.name}</h3>
               <p>{s.desc}</p>
             </li>

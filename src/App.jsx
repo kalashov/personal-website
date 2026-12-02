@@ -8,6 +8,7 @@ import Plans from './pages/Plans.jsx'
 import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
 
+// Home.jsx keeps its own SECTIONS list for the Explore block — keep it in sync
 const PAGES = [
   { path: '/', key: 'home', Page: Home },
   { path: '/education', key: 'education', Page: Education },

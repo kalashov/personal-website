@@ -34,16 +34,21 @@ export function I18nProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
+  }, [lang])
+
+  // Only a language the visitor clicked is remembered, not the auto-detected one (FR-05)
+  function chooseLang(code) {
+    setLang(code)
     try {
-      localStorage.setItem('lang', lang)
+      localStorage.setItem('lang', code)
     } catch {
       // language still works for this visit, it is just not remembered
     }
-  }, [lang])
+  }
 
   const t = (key) => key.split('.').reduce((obj, k) => obj?.[k], dict[lang]) ?? key
 
-  return <I18nContext.Provider value={{ lang, setLang, t }}>{children}</I18nContext.Provider>
+  return <I18nContext.Provider value={{ lang, setLang: chooseLang, t }}>{children}</I18nContext.Provider>
 }
 
 export function useI18n() {

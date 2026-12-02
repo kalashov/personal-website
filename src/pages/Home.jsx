@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n.jsx'
 
+// Same order as PAGES in App.jsx (without Home); update both when adding a page
 const SECTIONS = ['education', 'projects', 'activities', 'plans', 'contact']
 
 export default function Home() {
@@ -17,7 +18,7 @@ export default function Home() {
           <p className="role">{t('home.role')}</p>
           <p className="hero-meta mono">
             <span>{t('home.location')}</span>
-            <span>{t('education.major')}</span>
+            <span>{t('home.major')}</span>
           </p>
         </div>
       </section>
@@ -26,7 +27,7 @@ export default function Home() {
 
       <section>
         <h2>{t('home.highlightsTitle')}</h2>
-        <ul className="stats">
+        <ul className="stats" role="list">
           {t('home.highlights').map((h) => (
             <li key={h.value}>
               <strong>{h.value}</strong>
@@ -38,11 +39,11 @@ export default function Home() {
 
       <section>
         <h2>{t('home.exploreTitle')}</h2>
-        <ul className="explore">
+        <ul className="explore" role="list">
           {SECTIONS.map((key, i) => (
             <li key={key}>
               <Link to={`/${key}`}>
-                <span className="mono muted">{String(i + 1).padStart(2, '0')}</span>
+                <span className="mono muted" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="explore-text">
                   <strong>{t(`nav.${key}`)}</strong>
                   <span>{t(`home.explore.${key}`)}</span>

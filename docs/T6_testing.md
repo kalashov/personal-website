@@ -30,7 +30,7 @@ How automated browser checks were run: a script in the page clicked real navigat
 | T-02 | Language switching | On each of 6 pages click KZ, RU, EN | Text changes, URL stays the same, no untranslated keys | 18/18 combinations: same path, heading translated, no raw keys like `nav.home` in page text | ✅ |
 | T-03 | Language metadata | After each switch read `<html lang>` and `<title>` | `lang` = kk/ru/en; title in that language | All 18 combinations correct, e.g. `kk` → "Білім — Рамазан Пердебай" | ✅ |
 | T-04 | Language persistence | Choose RU on /education, reload page | Page reopens in Russian on /education | `lang=ru`, h1 "Образование", path /education | ✅ |
-| T-05 | First-visit language | Clear saved language, reload | Language taken from browser preferences | Browser list `en-US, en-KZ, ru-KZ, kk-KZ` → English chosen and saved | ✅ |
+| T-05 | First-visit language | Clear saved language, reload | Language taken from browser preferences; only an explicit click is saved | Browser list `en-US, en-KZ, ru-KZ, kk-KZ` → English chosen. After review finding R-12 the auto-detected language is no longer saved; a click on KZ/RU/EN is | ✅ |
 | T-06 | Home content | Open `/` | Name, avatar, role, intro, highlights, links to all sections | All present in 3 languages | ✅ |
 | T-07 | Responsive layout | Open all 6 pages at 360, 768, 1280, 1920 px | No horizontal scrolling, readable layout | `scrollWidth ≤ clientWidth` on all 24 page/width combinations; screenshots reviewed at 375 and 1280 | ✅ |
 | T-08 | Mobile menu | At 360 px tap "Menu", then tap "Plans" | Menu opens (`aria-expanded=true`), page changes, menu closes | Opened, navigated to /plans, closed, `aria-expanded=false` | ✅ |
@@ -41,6 +41,7 @@ How automated browser checks were run: a script in the page clicked real navigat
 | T-13 | Contact and privacy | Open /contact | ≥ 2 professional links, privacy statement, no phone/address | E-mail, GitHub (HTTP 200), LinkedIn, Codeforces, privacy statement; no phone | ✅ |
 | T-13b | Contact links in a real browser | Click LinkedIn and Codeforces links | Profiles open | `curl` gets 999 (LinkedIn) and 403 (Codeforces): both sites block automated clients, so a manual check is needed | ⏳ |
 | T-14 | Error handling: unknown page | Open `/does-not-exist` | Translated 404 page with link home | "Страница не найдена", title updated, link to `/` present | ✅ |
+| T-15b | Focus after navigation | Load page, then click a nav link (production build) | Focus stays on body on first load; after navigation focus moves to `<main>` | `BODY` on load, `main` after navigation (fix R-3) | ✅ |
 | T-15 | Keyboard accessibility | Focus skip link, nav link, language button, section link | Visible focus outline; skip link appears | All show `2px solid` cyan outline under `:focus-visible`; skip link moves into view (top 12px). Manual Tab-through still to be done by tester | ✅ |
 | T-16 | Color contrast | Compute WCAG ratio for 10 text/background pairs | ≥ 4.5:1 | Lowest 5.16:1 (button text on blue), body text 18.26:1, muted text 7.65:1 | ✅ |
 | T-17 | Semantics | Check images, landmarks, charset | All `img` have `alt`; header/nav/main/footer; UTF-8 | All true; decorative avatar uses `alt=""`; `document.characterSet = UTF-8` | ✅ |
@@ -56,7 +57,7 @@ How automated browser checks were run: a script in the page clicked real navigat
 | T-27 | Deployed: assets and links | Check every page in 3 languages on the public URL, mobile and desktop | No missing fonts/images, no broken links | – | ⏳ |
 | T-28 | Forms | – | – | The site has no forms by design (T1, Exclusions); contact is by links only | ➖ |
 
-Summary: 29 test cases — 22 executed and passed, 0 failed, 6 pending (deployed site, other browsers, manual clicks), 1 not applicable.
+Summary: 30 test cases — 23 executed and passed, 0 failed, 6 pending (deployed site, other browsers, manual clicks), 1 not applicable.
 
 ---
 

@@ -9,12 +9,12 @@ export default function Projects() {
 
       <section>
         <h2>{t('projects.projectsTitle')}</h2>
-        <ul className="list">
+        <ul className="list" role="list">
           {t('projects.items').map((p) => (
             <li key={p.name} className="card project">
               <h3>{p.name}</h3>
               <p>{p.desc}</p>
-              <ul className="tags">
+              <ul className="tags" role="list">
                 {p.stack.map((s) => <li key={s}>{s}</li>)}
               </ul>
               {p.link && (
@@ -30,7 +30,7 @@ export default function Projects() {
 
       <section>
         <h2>{t('projects.experienceTitle')}</h2>
-        <ol className="timeline">
+        <ol className="timeline" role="list">
           {t('projects.experience').map((e) => (
             <li key={e.company}>
               <p className="when mono">{e.period}<br />{e.place}</p>

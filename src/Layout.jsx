@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { LANGS, useI18n } from './i18n.jsx'
 
@@ -6,6 +6,8 @@ export default function Layout({ pages, children }) {
   const { lang, setLang, t } = useI18n()
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const mainRef = useRef(null)
+  const firstRender = useRef(true)
 
   const path = pathname.replace(/\/+$/, '') || '/'
   const pageKey = pages.find((p) => p.path === path)?.key ?? 'notFound'
@@ -18,8 +20,14 @@ export default function Layout({ pages, children }) {
     document.querySelector('meta[name="description"]').setAttribute('content', description)
   }, [title, description])
 
+  // After navigation move focus to the new page, so keyboard and screen-reader users start there
   useEffect(() => {
     window.scrollTo(0, 0)
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    mainRef.current.focus()
   }, [pathname])
 
   return (
@@ -27,7 +35,7 @@ export default function Layout({ pages, children }) {
       <a className="skip-link" href="#main">{t('skip')}</a>
 
       <header className="header">
-        <div className="container header-inner">
+        <div className="container header-inner" onKeyDown={(e) => e.key === 'Escape' && setMenuOpen(false)}>
           <NavLink to="/" className="brand" onClick={() => setMenuOpen(false)}>
             <span className="brand-full">{t('home.name')}</span>
             <span className="brand-short" aria-hidden="true">RP</span>
@@ -58,18 +66,18 @@ export default function Layout({ pages, children }) {
                 key={code}
                 lang={code}
                 aria-pressed={lang === code}
-                aria-label={name}
                 title={name}
                 onClick={() => setLang(code)}
               >
                 {code === 'kk' ? 'KZ' : code.toUpperCase()}
+                <span className="visually-hidden"> {name}</span>
               </button>
             ))}
           </div>
         </div>
       </header>
 
-      <main id="main" className="container" key={pathname}>
+      <main id="main" className="container" key={pathname} ref={mainRef} tabIndex={-1}>
         {children}
       </main>
 

@@ -5,9 +5,22 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Single-page app: send every path that is not a real file to index.html,
-# so /education works on refresh and unknown paths show the React 404 page
+# so /education works on refresh and unknown paths show the React 404 page.
+# Missing files under /assets/ get a real 404 instead of HTML (stale cached bundles).
+RewriteCond %{REQUEST_URI} !^/assets/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]
 
 AddDefaultCharset UTF-8
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Fonts with Kazakh letters are partly inlined into the CSS as data: URLs, so font-src must allow data:
+  Header always set Content-Security-Policy "default-src 'self'; font-src 'self' data:; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+  <Files "index.html">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

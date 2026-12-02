@@ -16,7 +16,7 @@ export default function Contact() {
       <h1>{t('contact.title')}</h1>
       <p className="lead">{t('contact.intro')}</p>
 
-      <ul className="contacts">
+      <ul className="contacts" role="list">
         <li>
           <span className="muted">{t('contact.email')}</span>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -25,7 +25,7 @@ export default function Contact() {
           <li key={p.name}>
             <span className="muted">{p.name}</span>
             <a href={p.url} target="_blank" rel="noopener noreferrer">
-              {p.url.replace('https://', '').replace('www.', '')} ↗
+              {p.url.replace('https://', '').replace('www.', '')} <span aria-hidden="true">↗</span>
               <span className="visually-hidden"> ({t('newTab')})</span>
             </a>
           </li>

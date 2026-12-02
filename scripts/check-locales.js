@@ -18,6 +18,15 @@ for (const l of ['kk', 'ru']) {
   for (const k of base) if (!other.has(k)) { console.error(`${l}.json is missing ${k}`); ok = false }
   for (const k of other) if (!base.has(k)) { console.error(`${l}.json has extra key ${k}`); ok = false }
 }
+// Language-independent values (links, technology names) must be identical in all files
+const value = (obj, k) => k.split('.').reduce((o, p) => o[p], obj)
+for (const k of base) {
+  if (!/\.link$|\.stack\.\d+$/.test(k)) continue
+  for (const l of ['kk', 'ru']) {
+    if (value(files[l], k) !== value(files.en, k)) { console.error(`${l}.json differs from en.json at ${k}`); ok = false }
+  }
+}
+
 for (const l of langs) {
   for (const k of keys(files[l])) {
     const v = k.split('.').reduce((o, p) => o[p], files[l])

@@ -10,7 +10,7 @@ export default function NotFound() {
       <h1>{t('notFound.title')}</h1>
       <p className="lead">{t('notFound.text')}</p>
       <p>
-        <Link className="button-link" to="/">← {t('notFound.back')}</Link>
+        <Link className="button-link" to="/"><span aria-hidden="true">←</span> {t('notFound.back')}</Link>
       </p>
     </div>
   )
