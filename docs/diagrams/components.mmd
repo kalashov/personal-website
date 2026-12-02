@@ -1,0 +1,37 @@
+flowchart LR
+    subgraph Hosting["InfinityFree (Apache, HTTPS)"]
+        HT[".htaccess<br/>HTTPS redirect + SPA fallback"]
+        IDX["index.html"]
+        ASSETS["assets/*.js, *.css<br/>avatar.svg, favicon.svg"]
+    end
+
+    subgraph App["React application (src/)"]
+        MAIN["main.jsx"]
+        I18N["i18n.jsx<br/>I18nProvider, useI18n, LANGS"]
+        LOC[("locales/<br/>kk.json · ru.json · en.json")]
+        APP["App.jsx<br/>PAGES + BrowserRouter"]
+        LAYOUT["Layout.jsx<br/>header, nav, language switch,<br/>title/meta, footer"]
+        subgraph Pages["pages/"]
+            HOME["Home"]
+            EDU["Education"]
+            PROJ["Projects"]
+            ACT["Activities"]
+            PLANS["Plans"]
+            CON["Contact"]
+            NF["NotFound"]
+        end
+    end
+
+    STORE[("Browser localStorage<br/>key: lang")]
+    CHECK["scripts/check-locales.js<br/>(build time)"]
+
+    HT --> IDX --> MAIN
+    MAIN --> I18N
+    MAIN --> APP
+    I18N --> LOC
+    I18N <--> STORE
+    APP --> LAYOUT
+    APP --> Pages
+    LAYOUT -. useI18n .-> I18N
+    Pages -. useI18n .-> I18N
+    CHECK -. verifies identical keys .-> LOC

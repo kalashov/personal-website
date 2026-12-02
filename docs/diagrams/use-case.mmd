@@ -1,0 +1,27 @@
+flowchart LR
+    Visitor(["Visitor<br/>recruiter, teacher, peer"])
+    Owner(["Site owner<br/>student"])
+
+    subgraph Site["Personal website"]
+        UC1(["View introduction and highlights"])
+        UC2(["Read education and subjects"])
+        UC3(["Browse projects and experience"])
+        UC4(["Read achievements, activities, hobbies"])
+        UC5(["Read future plans"])
+        UC6(["Contact via e-mail or profiles"])
+        UC7(["Switch language KZ / RU / EN"])
+        UC8(["Navigate on mobile menu"])
+        UC9(["Update content in locale files"])
+        UC10(["Build and deploy to InfinityFree"])
+    end
+
+    Visitor --- UC1
+    Visitor --- UC2
+    Visitor --- UC3
+    Visitor --- UC4
+    Visitor --- UC5
+    Visitor --- UC6
+    Visitor --- UC7
+    Visitor --- UC8
+    Owner --- UC9
+    Owner --- UC10

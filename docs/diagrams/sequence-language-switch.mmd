@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant L as Layout (language switch)
+    participant I as I18nProvider
+    participant S as localStorage
+    participant P as Current page
+
+    V->>B: Opens https://<site>/education
+    B->>B: Apache .htaccess serves index.html
+    B->>I: Start app
+    I->>S: getItem("lang")
+    alt saved language exists
+        S-->>I: "ru"
+    else nothing saved or storage blocked
+        I->>B: read navigator.languages
+        B-->>I: "kk-KZ" → kk (fallback: en)
+    end
+    I->>B: document.documentElement.lang = lang
+    I->>S: setItem("lang", lang)
+    I->>P: t(key) returns text in lang
+    L->>B: document.title, meta description = t("meta.education.*")
+
+    V->>L: Clicks "KZ"
+    L->>I: setLang("kk")
+    I->>B: <html lang="kk">
+    I->>S: setItem("lang", "kk")
+    I->>P: re-render with kk.json
+    L->>B: update title and description
+    Note over V,P: URL stays /education — the visitor stays on the same page

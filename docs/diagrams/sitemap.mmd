@@ -1,0 +1,20 @@
+flowchart TD
+    Home["/ — Home<br/>intro, highlights, section links"]
+    Edu["/education — Education<br/>KBTU, major, school, subjects"]
+    Proj["/projects — Projects<br/>projects, experience"]
+    Act["/activities — Activities<br/>achievements, extracurricular, hobbies"]
+    Plans["/plans — Plans"]
+    Contact["/contact — Contact<br/>links, privacy statement"]
+    NotFound["/* — 404 Page not found"]
+
+    Home --> Edu
+    Home --> Proj
+    Home --> Act
+    Home --> Plans
+    Home --> Contact
+    NotFound -->|Back to home| Home
+
+    subgraph Every page
+        Header["Header: name, navigation, language switch KZ / RU / EN"]
+        Footer["Footer"]
+    end
