@@ -312,16 +312,17 @@ If `localStorage` is blocked (private mode, disabled storage), the code catches 
 | Why | Simpler routing (one route per page), language persists between visits, no cookie needed |
 | Trade-offs | A shared link opens in the receiver's own language, not the sender's; search engines index only one language. Accepted: the visitor can switch in one click from any page |
 
-### DD-04. Visual design system from the UI UX Pro Max skill, adapted for Kazakh
+### DD-04. Visual design system from the UI UX Pro Max skill: "modern high-tech future" with accessibility guards
 
 | | |
 |---|---|
-| Process | The UI UX Pro Max skill generated design systems for "personal portfolio software engineer minimal" and "developer portfolio tech engineer dark" |
-| Options | (a) Brutalism, monochrome + blue accent `#2563EB`, Archivo + Space Grotesk; (b) HUD / Sci-Fi dark, Share Tech Mono + Fira Code |
-| Chosen | (a), softened into an editorial grid: visible borders, sharp corners, bold display headings, mono labels |
-| Rejected | (b) — the skill itself rates its accessibility risk as high (neon on dark, monospaced body text) |
-| Changed | Space Grotesk has no Cyrillic, so it cannot show Kazakh letters. Fonts were replaced with families that include the Cyrillic-extended subset from the skill's font database: **Unbounded** (headings), **Onest** (body), **JetBrains Mono** (labels) |
-| Trade-offs | ~70 KB of extra font files (only the subsets a page needs are downloaded thanks to `unicode-range`); stronger visual identity than system fonts |
+| Process | Iteration 1: the UI UX Pro Max skill proposed Brutalism (monochrome + blue). After review the owner asked for a "modern high tech future" look, so the skill was queried again with "modern high tech futuristic developer portfolio" |
+| Options from the skill | (a) HUD / Sci-Fi FUI — dark, thin lines, neon cyan/blue, glow, scanning lines; (b) Cyberpunk UI — neon green/magenta, glitch; (c) Retro-futurism — synthwave, CRT |
+| Chosen | (a) HUD / Sci-Fi FUI, combined with the skill's low-risk "Dark Mode (OLED)" rules |
+| Why not (b), (c) | Glitch and neon-magenta effects hurt readability of long text and look less professional for recruiters |
+| Accessibility guards | The skill rates HUD as accessibility risk: high. Mitigations: body text uses a proportional font (Onest) instead of the suggested monospace Fira Code; all text pairs measured ≥ 4.5:1 (lowest 5.16:1); every animation (scan line, blinking cursor, pulse, reveal) is off under `prefers-reduced-motion`; glow is decoration only, never the only state indicator (active language also uses `aria-pressed`) |
+| Changed | Suggested fonts (Share Tech Mono, Fira Code) were replaced with Cyrillic-extended families from the skill's font database so Kazakh letters render: **Unbounded** (headings), **Onest** (body), **JetBrains Mono** (labels) |
+| Trade-offs | ~70 KB of font files (only subsets used on a page are loaded thanks to `unicode-range`); `backdrop-filter` blur costs some GPU on old phones; dark-only theme |
 
 ### DD-05. Plain CSS without a CSS framework
 

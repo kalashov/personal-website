@@ -9,9 +9,11 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img className="avatar" src="/avatar.svg" alt="" width="128" height="128" />
+        <div className="avatar-frame">
+          <img className="avatar" src="/avatar.svg" alt="" width="128" height="128" />
+        </div>
         <div>
-          <h1>{t('home.name')}</h1>
+          <h1>{t('home.name')}<span className="cursor" aria-hidden="true"></span></h1>
           <p className="role">{t('home.role')}</p>
           <p className="hero-meta mono">
             <span>{t('home.location')}</span>
