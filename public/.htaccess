@@ -1,0 +1,13 @@
+# Serve over HTTPS only
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Single-page app: send every path that is not a real file to index.html,
+# so /education works on refresh and unknown paths show the React 404 page
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+AddDefaultCharset UTF-8
