@@ -7,23 +7,26 @@ export default function Education() {
     <>
       <h1>{t('education.title')}</h1>
 
-      <section className="card">
-        <h2>{t('education.universityTitle')}</h2>
-        <p className="item-title">{t('education.university')}</p>
-        <p>{t('education.school')}</p>
-        <p>{t('education.major')} · {t('education.year')}</p>
-      </section>
+      <div className="grid">
+        <section className="card">
+          <h2>{t('education.universityTitle')}</h2>
+          <p className="item-title">{t('education.university')}</p>
+          <p className="muted">{t('education.school')}</p>
+          <p className="muted">{t('education.major')} · {t('education.year')}</p>
+        </section>
 
-      <section className="card">
-        <h2>{t('education.highSchoolTitle')}</h2>
-        <p className="item-title">{t('education.highSchool')}</p>
-      </section>
+        <section className="card">
+          <h2>{t('education.highSchoolTitle')}</h2>
+          <p className="item-title">{t('education.highSchool')}</p>
+        </section>
+      </div>
 
       <section>
         <h2>{t('education.subjectsTitle')}</h2>
         <ul className="grid">
-          {t('education.subjects').map((s) => (
+          {t('education.subjects').map((s, i) => (
             <li key={s.name} className="card">
+              <p className="mono">{String(i + 1).padStart(2, '0')}</p>
               <h3>{s.name}</h3>
               <p>{s.desc}</p>
             </li>

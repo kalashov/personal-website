@@ -312,7 +312,18 @@ If `localStorage` is blocked (private mode, disabled storage), the code catches 
 | Why | Simpler routing (one route per page), language persists between visits, no cookie needed |
 | Trade-offs | A shared link opens in the receiver's own language, not the sender's; search engines index only one language. Accepted: the visitor can switch in one click from any page |
 
-### DD-04. Plain CSS without a CSS framework
+### DD-04. Visual design system from the UI UX Pro Max skill, adapted for Kazakh
+
+| | |
+|---|---|
+| Process | The UI UX Pro Max skill generated design systems for "personal portfolio software engineer minimal" and "developer portfolio tech engineer dark" |
+| Options | (a) Brutalism, monochrome + blue accent `#2563EB`, Archivo + Space Grotesk; (b) HUD / Sci-Fi dark, Share Tech Mono + Fira Code |
+| Chosen | (a), softened into an editorial grid: visible borders, sharp corners, bold display headings, mono labels |
+| Rejected | (b) — the skill itself rates its accessibility risk as high (neon on dark, monospaced body text) |
+| Changed | Space Grotesk has no Cyrillic, so it cannot show Kazakh letters. Fonts were replaced with families that include the Cyrillic-extended subset from the skill's font database: **Unbounded** (headings), **Onest** (body), **JetBrains Mono** (labels) |
+| Trade-offs | ~70 KB of extra font files (only the subsets a page needs are downloaded thanks to `unicode-range`); stronger visual identity than system fonts |
+
+### DD-05. Plain CSS without a CSS framework
 
 | | |
 |---|---|
@@ -332,4 +343,7 @@ If `localStorage` is blocked (private mode, disabled storage), the code catches 
 | oxlint | 1.x | Linting (dev only) | MIT |
 | Vite React template | – | Initial project skeleton (template files were removed) | MIT |
 
-Not reused: no CSS framework, no icon set, no web fonts (system font stack), no images from other sources. Avatar and favicon are original SVG files.
+| Fontsource `@fontsource-variable/unbounded`, `onest`, `jetbrains-mono` | 5.x | Self-hosted web fonts | Package MIT, fonts SIL OFL 1.1 |
+| UI UX Pro Max skill | – | Design system generation (palette, style, font search); not shipped in the site | MIT |
+
+Not reused: no CSS framework, no icon set, no images from other sources. Avatar and favicon are original SVG files.

@@ -12,9 +12,11 @@ export default function Activities() {
         <ol className="timeline">
           {t('activities.achievements').map((a) => (
             <li key={a.year + a.title}>
-              <p className="muted">{a.year}</p>
-              <h3>{a.title}</h3>
-              <p>{a.result}</p>
+              <p className="when mono">{a.year}</p>
+              <div>
+                <h3>{a.title}</h3>
+                <p>{a.result}</p>
+              </div>
             </li>
           ))}
         </ol>

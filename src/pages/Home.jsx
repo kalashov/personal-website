@@ -9,11 +9,14 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img className="avatar" src="/avatar.svg" alt="" width="112" height="112" />
+        <img className="avatar" src="/avatar.svg" alt="" width="128" height="128" />
         <div>
           <h1>{t('home.name')}</h1>
           <p className="role">{t('home.role')}</p>
-          <p className="muted">{t('home.location')}</p>
+          <p className="hero-meta mono">
+            <span>{t('home.location')}</span>
+            <span>{t('education.major')}</span>
+          </p>
         </div>
       </section>
 
@@ -34,11 +37,15 @@ export default function Home() {
       <section>
         <h2>{t('home.exploreTitle')}</h2>
         <ul className="explore">
-          {SECTIONS.map((key) => (
+          {SECTIONS.map((key, i) => (
             <li key={key}>
               <Link to={`/${key}`}>
-                <strong>{t(`nav.${key}`)}</strong>
-                <span>{t(`home.explore.${key}`)}</span>
+                <span className="mono muted">{String(i + 1).padStart(2, '0')}</span>
+                <span className="explore-text">
+                  <strong>{t(`nav.${key}`)}</strong>
+                  <span>{t(`home.explore.${key}`)}</span>
+                </span>
+                <span className="arrow" aria-hidden="true">→</span>
               </Link>
             </li>
           ))}

@@ -53,8 +53,8 @@ No grades are shown for any subject (C-06, NFR-04).
 | ID | Item | Used on | Source / owner | License / permission | Decision |
 |---|---|---|---|---|---|
 | M-01 | Portrait photo of the student | Home | Student (photographer to be recorded) | Own photo; photographer's consent if taken by someone else | Use; strip EXIF metadata (GPS, device) before upload |
-| M-02 | Icons (GitHub, LinkedIn, mail, arrows) | Contact, Projects | Icon library (e.g. Lucide or Simple Icons) | Lucide: ISC; Simple Icons: CC0 | Use; record exact library and version in README |
-| M-03 | Web fonts | All | Google Fonts | SIL Open Font License | Use; self-host files in the build |
+| M-02 | Icons | – | – | – | Not used: arrows are Unicode text characters, no icon library |
+| M-03 | Web fonts: Unbounded, Onest, JetBrains Mono | All | Google Fonts, via Fontsource npm packages | SIL Open Font License 1.1 | Used; self-hosted in the build, no requests to Google |
 | M-04 | Company names (Revolut, Yandex, Medprice.kz) | Projects | Trademark owners | Text mention only (factual, nominative use) | Text only, no logos |
 | M-05 | ICPC name and results | Activities | ICPC Foundation; public standings | Factual mention, link to official standings | Text only, no logos |
 | M-06 | Project screenshots (aichatrix, symptom search) | Projects | Student (own software) | Own work | Use; check that no real client data or API keys are visible |

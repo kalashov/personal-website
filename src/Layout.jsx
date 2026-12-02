@@ -28,7 +28,10 @@ export default function Layout({ pages, children }) {
 
       <header className="header">
         <div className="container header-inner">
-          <NavLink to="/" className="brand" onClick={() => setMenuOpen(false)}>{t('home.name')}</NavLink>
+          <NavLink to="/" className="brand" onClick={() => setMenuOpen(false)}>
+            <span className="brand-full">{t('home.name')}</span>
+            <span className="brand-short" aria-hidden="true">RP</span>
+          </NavLink>
 
           <button
             className="menu-button"

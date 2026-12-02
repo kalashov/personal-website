@@ -7,9 +7,10 @@ export default function Plans() {
     <>
       <h1>{t('plans.title')}</h1>
       <p className="lead">{t('plans.intro')}</p>
-      <ul className="grid">
-        {t('plans.items').map((p) => (
+      <ul className="grid plans">
+        {t('plans.items').map((p, i) => (
           <li key={p.title} className="card">
+            <p className="mono">{String(i + 1).padStart(2, '0')}</p>
             <h2>{p.title}</h2>
             <p>{p.desc}</p>
           </li>

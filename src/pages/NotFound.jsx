@@ -5,10 +5,13 @@ export default function NotFound() {
   const { t } = useI18n()
 
   return (
-    <>
+    <div className="not-found">
+      <p className="code" aria-hidden="true">404</p>
       <h1>{t('notFound.title')}</h1>
       <p className="lead">{t('notFound.text')}</p>
-      <Link to="/">← {t('notFound.back')}</Link>
-    </>
+      <p>
+        <Link className="button-link" to="/">← {t('notFound.back')}</Link>
+      </p>
+    </div>
   )
 }

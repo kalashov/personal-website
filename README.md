@@ -7,7 +7,8 @@ Three languages (Kazakh, Russian, English), responsive layout, static hosting on
 
 - React 19 + Vite (build to static files)
 - React Router (client-side routing)
-- Plain CSS, no UI framework
+- Plain CSS, no UI framework; design system generated with the UI UX Pro Max skill (see `docs/T3_design.md`)
+- Self-hosted fonts via Fontsource: Unbounded, Onest, JetBrains Mono
 - No backend, no database, no cookies, no analytics
 
 ## Commands
@@ -57,4 +58,5 @@ docs/                   requirements, privacy, design and testing documents
 
 - Source code: MIT.
 - Dependencies: React, React DOM, React Router (MIT), Vite (MIT).
-- No third-party images, icons or fonts are used. Avatar and favicon are original SVGs. System fonts only.
+- Fonts: Unbounded, Onest, JetBrains Mono — SIL Open Font License 1.1, self-hosted from `@fontsource-variable/*` packages (no requests to Google).
+- No third-party images or icons. Avatar and favicon are original SVGs.

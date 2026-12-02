@@ -32,7 +32,7 @@ export default function Contact() {
         ))}
       </ul>
 
-      <section className="card">
+      <section className="card privacy">
         <h2>{t('contact.privacyTitle')}</h2>
         <p>{t('contact.privacy')}</p>
       </section>

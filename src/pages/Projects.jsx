@@ -11,15 +11,16 @@ export default function Projects() {
         <h2>{t('projects.projectsTitle')}</h2>
         <ul className="list">
           {t('projects.items').map((p) => (
-            <li key={p.name} className="card">
+            <li key={p.name} className="card project">
               <h3>{p.name}</h3>
               <p>{p.desc}</p>
               <ul className="tags">
                 {p.stack.map((s) => <li key={s}>{s}</li>)}
               </ul>
               {p.link && (
-                <a href={p.link} target="_blank" rel="noopener noreferrer">
-                  {t('projects.visit')} ↗<span className="visually-hidden"> ({t('newTab')})</span>
+                <a className="button-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                  {t('projects.visit')} <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden"> ({t('newTab')})</span>
                 </a>
               )}
             </li>
@@ -32,9 +33,11 @@ export default function Projects() {
         <ol className="timeline">
           {t('projects.experience').map((e) => (
             <li key={e.company}>
-              <p className="muted">{e.period} · {e.place}</p>
-              <h3>{e.company} — {e.role}</h3>
-              <p>{e.desc}</p>
+              <p className="when mono">{e.period}<br />{e.place}</p>
+              <div>
+                <h3>{e.company} — {e.role}</h3>
+                <p>{e.desc}</p>
+              </div>
             </li>
           ))}
         </ol>
