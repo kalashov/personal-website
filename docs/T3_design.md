@@ -178,12 +178,12 @@ sequenceDiagram
         B-->>I: "kk-KZ" → kk (fallback: en)
     end
     I->>B: document.documentElement.lang = lang
-    I->>S: setItem("lang", lang)
+    Note over I,S: auto-detected language is not saved
     I->>P: t(key) returns text in lang
     L->>B: document.title, meta description = t("meta.education.*")
 
     V->>L: Clicks "KZ"
-    L->>I: setLang("kk")
+    L->>I: chooseLang("kk")
     I->>B: <html lang="kk">
     I->>S: setItem("lang", "kk")
     I->>P: re-render with kk.json
@@ -196,7 +196,7 @@ sequenceDiagram
 ## 5. Component diagram
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Hosting["InfinityFree (Apache, HTTPS)"]
         HT[".htaccess<br/>HTTPS redirect + SPA fallback"]
         IDX["index.html"]
@@ -275,7 +275,7 @@ flowchart LR
 | Data | Where | Why |
 |---|---|---|
 | Content in three languages | `src/locales/*.json`, bundled at build time | Content separated from presentation (NFR-07); no server needed |
-| Chosen language | Browser `localStorage`, key `lang` | Remembered between visits (AC-05); no cookie, nothing sent to a server (privacy statement) |
+| Chosen language | Browser `localStorage`, key `lang` — written only when the visitor clicks a language | Remembered between visits (AC-05); no cookie, nothing sent to a server (privacy statement) |
 | Contact links | Constants in `Contact.jsx` | Same in all languages, used in one place |
 
 If `localStorage` is blocked (private mode, disabled storage), the code catches the error: the site works and only the "remember language" feature is lost (graceful failure).

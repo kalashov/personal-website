@@ -17,12 +17,12 @@ sequenceDiagram
         B-->>I: "kk-KZ" → kk (fallback: en)
     end
     I->>B: document.documentElement.lang = lang
-    I->>S: setItem("lang", lang)
+    Note over I,S: auto-detected language is not saved
     I->>P: t(key) returns text in lang
     L->>B: document.title, meta description = t("meta.education.*")
 
     V->>L: Clicks "KZ"
-    L->>I: setLang("kk")
+    L->>I: chooseLang("kk")
     I->>B: <html lang="kk">
     I->>S: setItem("lang", "kk")
     I->>P: re-render with kk.json
