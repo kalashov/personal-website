@@ -3,6 +3,9 @@
 Personal website built for TSIS #01, Software Engineering course, KBTU.
 Three languages (Kazakh, Russian, English), responsive layout, static hosting on InfinityFree.
 
+- Live site: https://ramazantrue.infinityfree.io
+- Documents for the assignment: `docs/` (T1 requirements … T8 launch and reflection)
+
 ## Stack
 
 - React 19 + Vite (build to static files)
