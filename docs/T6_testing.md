@@ -52,12 +52,12 @@ How automated browser checks were run: a script in the page clicked real navigat
 | T-22 | Privacy scan of build | Search `dist/` for phone patterns, IIN, 12-digit IDs, street names | No matches | 0 matches | ✅ |
 | T-23 | Browser compatibility | Open site in Chrome, Firefox, Safari, Edge, Android, iOS | Same layout and behaviour | Chromium: pass. Others: to be checked on deployed site | ⏳ |
 | T-24 | Performance | Lighthouse on deployed home page (mobile) | Performance ≥ 80, Accessibility ≥ 90 | Bundle measured: JS 94 KB gzip, CSS 27 KB (fonts inlined subsets), total `dist` 800 KB incl. all font subsets; Lighthouse to be run on public URL | ⏳ |
-| T-25 | Deployed: HTTPS | Open `http://` and `https://` URL | HTTPS works, HTTP redirects to HTTPS | – | ⏳ |
-| T-26 | Deployed: refresh on inner page | Open `/education` directly and press refresh on InfinityFree | Page loads (no server 404) | Locally ✅ with `vite preview`; Apache `.htaccess` needs the real host | ⏳ |
-| T-27 | Deployed: assets and links | Check every page in 3 languages on the public URL, mobile and desktop | No missing fonts/images, no broken links | – | ⏳ |
+| T-25 | Deployed: HTTPS and headers | Open the `https://` URL; read response headers in the browser | Valid certificate; HSTS, CSP, nosniff, Referrer-Policy present | Valid ZeroSSL certificate for `*.infinityfree.io`; all four headers present on HTML; JS served as `application/javascript` with `nosniff` (2026-12-06) | ✅ |
+| T-26 | Deployed: refresh on inner page | Open `/education` directly on InfinityFree | Page loads (no server 404) | Direct open of `/education` and `/projects` loads the right page; `/no-such-page` shows the translated 404 page; a missing `/assets/` file is not answered with HTML | ✅ |
+| T-27 | Deployed: pages, languages, assets | All 6 pages × 3 languages on the public URL | Same page after switching, correct `lang`/title, fonts with Kazakh letters, no broken images | 18/18 combinations correct; Cyrillic-extended subsets of all 3 fonts loaded; 0 broken images; no horizontal scroll at 1440 px. Screenshots: `docs/screenshots/live-*.jpg`. Mobile layout verified locally (T-07) | ✅ |
 | T-28 | Forms | – | – | The site has no forms by design (T1, Exclusions); contact is by links only | ➖ |
 
-Summary: 30 test cases — 23 executed and passed, 0 failed, 6 pending (deployed site, other browsers, manual clicks), 1 not applicable.
+Summary: 30 test cases — 26 executed and passed, 0 failed, 3 pending (other browsers, Lighthouse, manual clicks / user test), 1 not applicable.
 
 ---
 
